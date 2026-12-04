@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Name — Software Developer</title>
+  <meta name="description" content="Portfolio of Your Name, a software developer. Browse it like a code editor.">
+  <meta name="theme-color" content="#14171c">
+  <meta name="author" content="Your Name">
+  <!-- TODO when you have a domain: replace https://yourdomain.com below (canonical, og:url, og:image, twitter:image, JSON-LD) -->
+  <link rel="canonical" href="https://yourdomain.com/">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Your Name">
+  <meta property="og:title" content="Your Name — Software Developer">
+  <meta property="og:description" content="Portfolio of Your Name, a software developer. Browse it like a code editor.">
+  <meta property="og:url" content="https://yourdomain.com/">
+  <meta property="og:image" content="https://yourdomain.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Your Name's portfolio, styled like a code editor">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Your Name — Software Developer">
+  <meta name="twitter:description" content="Portfolio of Your Name, a software developer. Browse it like a code editor.">
+  <meta name="twitter:image" content="https://yourdomain.com/og-image.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Your Name",
+    "jobTitle": "Software Developer",
+    "url": "https://yourdomain.com/",
+    "email": "mailto:you@example.com",
+    "sameAs": ["https://github.com/yourname", "https://www.linkedin.com/in/yourname"]
+  }
+  </script>
+  <noscript><style>.app { display: none !important; } body { background: #14171c; }</style></noscript>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark';
+    })();
+  </script>
+</head>
+<body>
+  <div class="app">
+    <header class="titlebar">
+      <div class="titlebar__left">
+        <div class="dots" role="group" aria-label="Window controls">
+          <button class="dot dot--red" id="dotClose" type="button" aria-label="Close window" title="Close"></button>
+          <button class="dot dot--yellow" id="dotMin" type="button" aria-label="Minimise window" title="Minimise"></button>
+          <button class="dot dot--green" id="dotFull" type="button" aria-label="Toggle full screen" title="Full screen"></button>
+        </div>
+        <button class="titlebar__menu" id="menuBtn" type="button" aria-label="Toggle explorer">☰</button>
+        <span class="titlebar__name">portfolio — yourname</span>
+      </div>
+      <button class="titlebar__search" id="paletteBtn" type="button">
+        Go to file… <kbd>Ctrl</kbd><kbd>P</kbd>
+      </button>
+      <span class="titlebar__right"></span>
+    </header>
+    <nav class="menubar" id="menubar" aria-label="Menu"></nav>
+
+    <div class="workbench">
+      <nav class="activity" aria-label="Views">
+        <button type="button" id="actExplorer" class="activity__btn is-on" aria-label="Explorer" title="Explorer (Ctrl+B)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </button>
+        <button type="button" id="actSearch" class="activity__btn" aria-label="Search" title="Search (Ctrl+Shift+F)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <button type="button" id="actAsst" class="activity__btn" aria-label="Assistant" aria-pressed="false" title="Ask the assistant">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg>
+        </button>
+        <button type="button" id="actGit" class="activity__btn" aria-label="Source control" title="Source control">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5.5" r="2.2"/><circle cx="6" cy="18.5" r="2.2"/><circle cx="18" cy="8.5" r="2.2"/><path d="M6 7.7v8.6M18 10.7c0 4-6 3-11 6.2"/></svg>
+        </button>
+        <button type="button" id="actExt" class="activity__btn" aria-label="Extensions" title="Extensions">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/><rect x="15" y="2.5" width="6.5" height="6.5" rx="1"/></svg>
+        </button>
+        <span class="activity__spacer"></span>
+        <button type="button" id="actSettings" class="activity__btn" aria-label="Settings" aria-haspopup="dialog" title="Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </nav>
+
+      <aside class="sidebar" id="sidebar" aria-label="Explorer">
+        <div class="sidebar__title" id="sbTitle">Explorer</div>
+        <section class="view" id="viewExplorer">
+          <div class="sidebar__root">▾ PORTFOLIO</div>
+          <div id="tree" role="tree" aria-label="Files"></div>
+        </section>
+        <section class="view" id="viewSearch" hidden>
+          <div class="side-field"><input id="searchIn" type="search" placeholder="Search in files" aria-label="Search in files" autocomplete="off" spellcheck="false"></div>
+          <div id="searchOut" aria-live="polite"></div>
+        </section>
+        <section class="view" id="viewGit" hidden></section>
+        <section class="view" id="viewExt" hidden>
+          <div class="side-field"><input id="extIn" type="search" placeholder="Filter installed extensions" aria-label="Filter installed extensions" autocomplete="off" spellcheck="false"></div>
+          <div id="extOut"></div>
+        </section>
+      </aside>
+      <div class="scrim" id="scrim"></div>
+
+      <main class="editor">
+        <div class="tabs" id="tabs" role="tablist" aria-label="Open files"></div>
+        <div class="crumbs" id="crumbs" aria-label="Path"></div>
+        <div class="pane" id="pane" role="tabpanel" tabindex="0"></div>
+        <section class="term" id="term" hidden aria-label="Terminal">
+          <div class="term__bar">
+            <span class="term__tab">TERMINAL</span>
+            <button class="term__close" id="termClose" type="button" aria-label="Close terminal">&times;</button>
+          </div>
+          <div class="term__out" id="termOut" role="log" aria-live="off"></div>
+          <label class="term__prompt">
+            <span class="term__ps1"><b>guest</b>@portfolio:<i>~</i>$</span>
+            <input id="termIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal input">
+          </label>
+        </section>
+      </main>
+
+      <aside class="asst" id="asst" hidden aria-label="Assistant">
+        <div class="asst__head">
+          <span class="asst__title">Assistant</span>
+          <button class="asst__close" id="asstClose" type="button" aria-label="Close assistant">&times;</button>
+        </div>
+        <div class="asst__log" id="asstLog" role="log" aria-live="polite"></div>
+        <div class="asst__chips" id="asstChips"></div>
+        <form class="asst__form" id="asstForm" autocomplete="off">
+          <input id="asstInput" type="text" placeholder="Ask about projects, skills, experience…" aria-label="Message the assistant" maxlength="200">
+          <button type="submit" aria-label="Send">&uarr;</button>
+        </form>
+        <p class="asst__note">Scripted assistant &mdash; answers come from this site's content.</p>
+      </aside>
+    </div>
+
+    <footer class="status">
+      <span class="status__item">⎇ main</span>
+      <span class="status__item status__open">● open to work</span>
+      <span class="status__spacer"></span>
+      <span class="status__item" id="stLines"></span>
+      <span class="status__item" id="stLang"></span>
+      <button class="status__item status__btn" id="stTerm" type="button" title="Toggle terminal (Ctrl+`)">&gt;_ Terminal</button>
+      <button class="status__item status__btn" id="stTheme" type="button">Dark</button>
+    </footer>
+  </div>
+
+  <div class="settings" id="settings" role="dialog" aria-label="Settings" hidden></div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="palette" id="palette" hidden>
+    <div class="palette__box" role="dialog" aria-modal="true" aria-label="Go to file">
+      <input id="paletteInput" type="text" placeholder="Type a file name or command…" autocomplete="off" spellcheck="false" aria-controls="paletteList">
+      <ul id="paletteList" role="listbox"></ul>
+      <p class="palette__hint">↑↓ navigate · Enter open · Esc close</p>
+    </div>
+  </div>
+
+  <noscript>
+    <main style="max-width:640px;margin:0 auto;padding:48px 24px;font:16px/1.6 system-ui,sans-serif;color:#e6e9ef">
+      <h1>Your Name</h1>
+      <p>Software developer based in Your City. I build clear, fast software end to end, from database to pixel.</p>
+      <p>This portfolio is styled like a code editor and needs JavaScript to run. Here is the short version:</p>
+      <ul>
+        <li><strong>Projects:</strong> AQP Beauty Studio, Project Two, Project Three</li>
+        <li><strong>Skills:</strong> JavaScript, TypeScript, Python, React, Next.js, Node.js, PostgreSQL</li>
+        <li><a href="mailto:you@example.com" style="color:#f2b138">you@example.com</a></li>
+        <li><a href="https://github.com/yourname" style="color:#f2b138">GitHub</a></li>
+      </ul>
+    </main>
+  </noscript>
+  <script src="script.js"></script>
+</body>
+</html>
