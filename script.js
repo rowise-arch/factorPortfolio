@@ -27,7 +27,7 @@ const DATA = {
   },
   experience: [
     { when: "2024 – present", role: "Freelance Developer", org: "Self-employed", note: "Booking and business websites (Mayha Square Pickleball Court, AQP Beauty Studio) and Arduino projects for engineering students." },
-    { when: "2025 – 2026", role: "Regional Champion (2026) · Team Captain (2025)", org: "HackForGov CTF, MIMAROPA", note: "Won the 2026 region with NullBytez; 4th place as captain of NetRunners in 2025. National Finals, December 2026." },
+    { when: "2025 – 2026", role: "Regional Champion (2026) · Team Captain (2025)", org: "HackForGov CTF, MIMAROPA", note: "Won the 2026 region with NullBytez; 4th place as captain of NetRunners in 2025. National Finals, December 2026. 28 public write-ups (picoCTF, BreachLab, MetaCTF, HTB) on Notion." },
     { when: "Sep – Nov 2026", role: "CCTV Installation Assistant", org: "1st Option Computer Center", note: "Assisted a 3-person team in installing and maintaining CCTV systems in schools." },
     { when: "2025 – 2026", role: "Student Assistant", org: "RSU Curriculum and Instructional Materials Development Office", note: "Managed the office's Google Drive and tracked modules submitted by faculty." },
     { when: "2023 – present", role: "B.S. Information Technology", org: "Romblon State University", note: "Coursework in information assurance and security, and analytics modelling." },
@@ -39,6 +39,7 @@ const DATA = {
   ],
   links: [
     { label: "github", href: "https://github.com/rowise-arch" },
+    { label: "writeups", href: "https://numerous-wholesaler-38b.notion.site/CTF-Writeups-1fcc87819ff28306a88001619446a6b4" },
     { label: "resume", href: "Jeffrey-Rouisse-Factor-Resume.pdf" },
   ],
 };
@@ -667,7 +668,7 @@ const SHELL = {
   skills() { Object.entries(DATA.skills).forEach(([k, v]) => say(`${k.padEnd(10)} ${v.join(", ")}`, "ok")); },
   contact() {
     say(`email  ${DATA.email}`, "ok");
-    DATA.links.forEach((l) => say(`${l.label.padEnd(6)} ${l.href}`, "ok"));
+    DATA.links.forEach((l) => say(`${l.label.padEnd(8)} ${l.href}`, "ok"));
   },
   theme(arg) {
     const id = arg.trim().toLowerCase();
