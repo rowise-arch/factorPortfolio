@@ -34,8 +34,8 @@ const DATA = {
   ],
   projects: [
     { title: "EntrySense", year: 2025, description: "RFID campus gate system: an Arduino reads ID cards, a Java service checks them against MySQL and opens the gate, and a PHP dashboard shows live scans, guests and access logs.", stack: ["Java", "PHP", "MySQL", "Arduino"], image: "", live: "", repo: "https://github.com/rowise-arch/entrysense" },
-    { title: "Mayha Square Pickleball Court", year: 2026, description: "Booking site for a four-court pickleball venue: pick a court and time, see day/night and weekday/weekend rates, pay with GCash or Maya, upload the receipt, and track bookings in an account, with an admin dashboard for staff.", stack: ["JavaScript", "Firebase", "Vercel"], image: "assets/project-mayha.png", live: "https://mayha-pickleball-court.vercel.app/", repo: "" },
-    { title: "AQP Beauty Studio", year: 2026, description: "Website for a beauty salon in Odiongan, Romblon: full 54-item price list in pesos, online booking with a running total, and a home-service option.", stack: ["Next.js", "React", "Vercel"], image: "assets/project-1.png", live: "https://aqp-three.vercel.app/", repo: "https://github.com/rowise-arch/aqp" },
+    { title: "Mayha Square Pickleball Court", year: 2026, description: "Booking site for a four-court pickleball venue: pick a court and time, see day/night and weekday/weekend rates, pay with GCash or Maya, upload the receipt, and track bookings in an account, with an admin dashboard for staff.", stack: ["JavaScript", "Firebase", "Vercel"], image: "assets/project-mayha.webp", size: [1280, 800], live: "https://mayha-pickleball-court.vercel.app/", repo: "" },
+    { title: "AQP Beauty Studio", year: 2026, description: "Website for a beauty salon in Odiongan, Romblon: full 54-item price list in pesos, online booking with a running total, and a home-service option.", stack: ["Next.js", "React", "Vercel"], image: "assets/project-1.webp", size: [1353, 680], live: "https://aqp-three.vercel.app/", repo: "https://github.com/rowise-arch/aqp" },
   ],
   links: [
     { label: "github", href: "https://github.com/rowise-arch" },
@@ -236,7 +236,8 @@ function buildPreview(p) {
   const frame = el("div", "preview__frame");
   const bar = el("div", "preview__bar");
   for (let i = 0; i < 3; i++) bar.append(el("i"));
-  bar.append(el("span", "preview__url", p.live ? p.live.replace(/^https?:\/\//, "") : "localhost:3000"));
+  const shown = p.live || p.repo;
+  if (shown) bar.append(el("span", "preview__url", shown.replace(/^https?:\/\//, "").replace(/\/$/, "")));
   frame.append(bar);
   const body = el("div", "preview__body");
   if (p.image) {
@@ -244,10 +245,16 @@ function buildPreview(p) {
     img.src = p.image;
     img.alt = `Screenshot of ${p.title}`;
     img.loading = "lazy";
+    img.decoding = "async";
+    if (p.size) { img.width = p.size[0]; img.height = p.size[1]; }
     body.append(img);
   } else {
     body.classList.add("preview__body--ph");
-    body.append(el("strong", null, p.title), el("small", null, "Add a screenshot: set image in DATA.projects"));
+    // No screenshot yet: show what the project is, never an authoring hint.
+    const stack = el("ul", "preview__stack");
+    stack.setAttribute("aria-label", "Built with");
+    (p.stack || []).forEach((t) => stack.append(el("li", null, t)));
+    body.append(el("strong", null, p.title), el("p", null, p.repo ? "No public demo yet. The source code is on GitHub." : "No public demo yet."), stack);
   }
   frame.append(body);
   wrap.append(frame);
@@ -263,29 +270,50 @@ function buildPreview(p) {
 }
 
 /* ------------------------------ Rendering ------------------------------ */
+function tabKeys(e, id) {
+  const i = state.open.indexOf(id), n = state.open.length;
+  const go = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+  if (go !== undefined) { e.preventDefault(); openFile(state.open[go]); $("#tab-" + state.open[go])?.focus(); }
+  else if (e.key === "Delete") {
+    e.preventDefault(); closeFile(id);
+    (state.active ? $("#tab-" + state.active) : $("#pane"))?.focus();
+  }
+}
+
 function renderTabs() {
   const bar = $("#tabs");
   bar.replaceChildren();
   state.open.forEach((id) => {
     const f = byId(id);
-    const tab = el("div", "tab" + (id === state.active ? " is-active" : ""));
-    tab.setAttribute("role", "tab");
-    tab.setAttribute("aria-selected", String(id === state.active));
-    const name = el("button");
+    const on = id === state.active;
+    const tab = el("div", "tab" + (on ? " is-active" : ""));
+    tab.setAttribute("role", "presentation");
+    const name = el("button", "tab__name");
+    name.type = "button";
+    name.id = "tab-" + id;
+    name.setAttribute("role", "tab");
+    name.setAttribute("aria-selected", String(on));
+    name.setAttribute("aria-controls", "pane");
+    name.setAttribute("aria-keyshortcuts", "Delete");
+    name.tabIndex = on ? 0 : -1;
     name.append(fileIcon(f.lang), document.createTextNode(f.name));
-    name.style.cssText = "background:none;border:0;color:inherit;font:inherit;padding:0;height:100%;display:flex;align-items:center;gap:8px";
     name.addEventListener("click", () => openFile(id));
-    const x = el("button", "tab__x", "×");
-    x.setAttribute("aria-label", `Close ${f.name}`);
+    name.addEventListener("keydown", (e) => tabKeys(e, id));
+    // Mouse affordance only; keyboard and screen-reader users close with Delete on the tab.
+    const x = el("span", "tab__x", "×");
+    x.setAttribute("aria-hidden", "true");
+    x.title = `Close ${f.name}`;
     x.addEventListener("click", (e) => { e.stopPropagation(); closeFile(id); });
     tab.append(name, x);
     bar.append(tab);
   });
+  const pane = $("#pane");
+  if (state.active) pane.setAttribute("aria-labelledby", "tab-" + state.active); else pane.removeAttribute("aria-labelledby");
 }
 
 function treeRow(f, nested) {
   const b = el("button", "tree-row" + (nested ? " is-nested" : "") + (f.id === state.active ? " is-active" : ""));
-  b.setAttribute("role", "treeitem");
+  if (f.id === state.active) b.setAttribute("aria-current", "true");
   b.append(fileIcon(f.lang), el("span", null, f.name));
   b.addEventListener("click", () => openFile(f.id));
   return b;
@@ -341,7 +369,9 @@ function renderPane() {
   } else f.lines.forEach((line, i) => {
     const row = el("div", "row");
     row.dataset.line = String(i);
-    row.append(el("span", "ln", String(i + 1)));
+    const ln = el("span", "ln", String(i + 1));
+    ln.setAttribute("aria-hidden", "true");
+    row.append(ln);
     const src = el("span", "src");
     line.forEach((t) => src.append(tokenNode(t)));
     if (!line.length) src.append(document.createTextNode("​"));
@@ -510,6 +540,7 @@ function drawPalette() {
   pItems.forEach((it, i) => {
     const li = el("li");
     li.setAttribute("role", "option");
+    li.id = "pal-opt-" + i;
     li.setAttribute("aria-selected", String(i === pIndex));
     const lab = el("span", "pal-label");
     if (it.lang) lab.append(fileIcon(it.lang));
@@ -519,6 +550,8 @@ function drawPalette() {
     pList.append(li);
   });
   if (!pItems.length) pList.append(el("li", null, "No matches"));
+  if (pItems.length) pInput.setAttribute("aria-activedescendant", "pal-opt-" + pIndex); else pInput.removeAttribute("aria-activedescendant");
+  pList.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" });
 }
 
 function runPalette(i) {
@@ -526,8 +559,12 @@ function runPalette(i) {
   closePalette();
   if (it) it.run();
 }
-function openPalette() { palette.hidden = false; pInput.value = ""; pIndex = 0; drawPalette(); pInput.focus(); }
-function closePalette() { palette.hidden = true; }
+let paletteReturn = null;
+function openPalette() { paletteReturn = document.activeElement; palette.hidden = false; pInput.setAttribute("aria-expanded", "true"); pInput.value = ""; pIndex = 0; drawPalette(); pInput.focus(); }
+function closePalette() {
+  palette.hidden = true; pInput.setAttribute("aria-expanded", "false");
+  if (paletteReturn && document.contains(paletteReturn)) paletteReturn.focus();
+}
 
 pInput.addEventListener("input", () => { pIndex = 0; drawPalette(); });
 pInput.addEventListener("keydown", (e) => {
@@ -868,7 +905,8 @@ function setTheme(id) {
   document.documentElement.dataset.theme = id;
   localStorage.setItem("theme", id);
   setThemeLabel();
-  if (!$("#settings").hidden) drawSettings();
+  // Redrawing replaces the focused row; put focus back on the chosen theme.
+  if (!$("#settings").hidden) { drawSettings(); $("#settings .set-row.is-on")?.focus(); }
 }
 function toggleTheme() { setTheme(currentTheme().id === "light" ? "dark" : "light"); }
 
@@ -883,11 +921,15 @@ function toggleFullscreen() {
 
 /* ------------------------------ Settings ------------------------------- */
 const settingsEl = $("#settings");
+let settingsReturn = null;
 function toggleSettings(force) {
   const show = typeof force === "boolean" ? force : settingsEl.hidden;
   if (show) drawSettings();
+  if (show) settingsReturn = document.activeElement;
   settingsEl.hidden = !show;
   $("#actSettings").setAttribute("aria-expanded", String(show));
+  if (show) (settingsEl.querySelector(".set-row.is-on") || settingsEl.querySelector(".set-row"))?.focus();
+  else if (settingsReturn && document.contains(settingsReturn)) settingsReturn.focus();
 }
 
 function drawSettings() {
@@ -899,8 +941,7 @@ function drawSettings() {
     const on = t.id === currentTheme().id;
     const row = el("button", "set-row" + (on ? " is-on" : ""));
     row.type = "button";
-    row.setAttribute("role", "menuitemradio");
-    row.setAttribute("aria-checked", String(on));
+    row.setAttribute("aria-pressed", String(on));
     const dot = el("span", "set-dot"); dot.style.background = t.color;
     row.append(dot, el("span", "grow", t.name), el("span", "set-check", on ? "\u2713" : ""));
     row.addEventListener("click", () => setTheme(t.id));
