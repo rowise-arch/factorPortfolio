@@ -39,7 +39,7 @@ const DATA = {
   ],
   links: [
     { label: "github", href: "https://github.com/rowise-arch" },
-    { label: "resume", href: "resume.pdf" },
+    { label: "resume", href: "Jeffrey-Rouisse-Factor-Resume.pdf" },
   ],
 };
 
