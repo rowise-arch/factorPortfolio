@@ -44,6 +44,7 @@ const DATA = {
   ],
   availability: ["OJT / internship from January 2027", "520 hours required", "Can report on-site in Manila"],
   achievements: [
+    { when: "2024-08", tag: "ELIG", text: "Passed the Career Service Exam (Professional), Civil Service Commission: 88.41%" },
     { when: "2024-11", tag: "CERT", text: "Python Essentials 1, DICT (40 hrs)" },
     { when: "2025-04", tag: "INFO", text: "Cyber Security Bootcamp, Romblon State University" },
     { when: "2025-10", tag: "CTF ", text: "HackForGov 2025 MIMAROPA: 4th place as Team Captain (NetRunners)" },
