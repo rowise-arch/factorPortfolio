@@ -4,14 +4,14 @@
 ------------------------------------------------------------------- */
 const DATA = {
   name: "Jeffrey Rouisse Factor",
-  role: "IT student & developer",
+  role: "Cybersecurity-focused IT student",
   city: "Romblon, Philippines",
   email: "jeffreyrouisse@gmail.com",
-  intro: "I build working systems end to end, from Arduino hardware to the web dashboard, and I test how they break in Capture the Flag competitions.",
-  roles: ["Full-stack web developer", "Arduino & RFID builder", "HackForGov MIMAROPA champion"],
+  intro: "I find how systems break in Capture the Flag competitions, and I build them end to end, from Arduino hardware to the web dashboard.",
+  roles: ["HackForGov MIMAROPA CTF champion", "Cybersecurity-focused IT student", "Web & Arduino developer"],
   now: [
-    { k: "Building", v: "Freelance websites for businesses and Arduino projects for engineering students" },
     { k: "Competing", v: "HackForGov National Finals, December 2026" },
+    { k: "Building", v: "Freelance websites for businesses and Arduino projects for engineering students" },
     { k: "Open to", v: "OJT / internship placements starting January 2027" },
   ],
   about: [
@@ -19,10 +19,10 @@ const DATA = {
     "On the side I build websites for businesses and Arduino projects for engineering students. I also compete in cybersecurity CTFs: I captained my university team to 4th place at HackForGov 2025 MIMAROPA, and in 2026 our team NullBytez won the region.",
   ],
   skills: {
+    security: ["cryptography", "reverse engineering", "network forensics", "OSINT"],
     languages: ["Python", "Java", "PHP", "JavaScript", "SQL"],
     web: ["HTML & CSS", "React", "Next.js", "MySQL"],
     hardware: ["Arduino", "RFID", "serial communication", "CCTV installation"],
-    security: ["cryptography", "reverse engineering", "network forensics", "OSINT"],
     tools: ["Git", "Vercel", "Google Workspace", "Canva"],
   },
   experience: [
