@@ -33,7 +33,7 @@ const DATA = {
     { when: "2023 – present", role: "B.S. Information Technology", org: "Romblon State University", note: "Coursework in information assurance and security, and analytics modelling." },
   ],
   projects: [
-    { title: "EntrySense", year: 2025, description: "RFID campus gate system: an Arduino reads ID cards, a Java service checks them against MySQL and opens the gate, and a PHP dashboard shows live scans, guests and access logs.", stack: ["Java", "PHP", "MySQL", "Arduino"], image: "", live: "", repo: "https://github.com/rowise-arch/entrysense" },
+    { title: "EntrySense", year: 2025, description: "RFID campus gate system: an Arduino reads ID cards, a Java service checks them against MySQL and opens the gate, and a PHP dashboard shows live scans, guests and access logs.", stack: ["Java", "PHP", "MySQL", "Arduino"], image: "", live: "", repo: "https://github.com/rowise-arch/entrysense", caseStudy: "entrysense-case" },
     { title: "Mayha Square Pickleball Court", year: 2026, description: "Booking site for a four-court pickleball venue: pick a court and time, see day/night and weekday/weekend rates, pay with GCash or Maya, upload the receipt, and track bookings in an account, with an admin dashboard for staff.", stack: ["JavaScript", "Firebase", "Vercel"], image: "assets/project-mayha.webp", size: [1280, 800], live: "https://mayha-pickleball-court.vercel.app/", repo: "" },
     { title: "AQP Beauty Studio", year: 2026, description: "Website for a beauty salon in Odiongan, Romblon: full 54-item price list in pesos, online booking with a running total, and a home-service option.", stack: ["Next.js", "React", "Vercel"], image: "assets/project-1.webp", size: [1353, 680], live: "https://aqp-three.vercel.app/", repo: "https://github.com/rowise-arch/aqp" },
   ],
@@ -41,6 +41,38 @@ const DATA = {
     { label: "github", href: "https://github.com/rowise-arch" },
     { label: "writeups", href: "https://numerous-wholesaler-38b.notion.site/CTF-Writeups-1fcc87819ff28306a88001619446a6b4" },
     { label: "resume", href: "Jeffrey-Rouisse-Factor-Resume.pdf" },
+  ],
+  availability: ["OJT / internship from January 2027", "520 hours required", "Can report on-site in Manila"],
+  achievements: [
+    { when: "2024-11", tag: "CERT", text: "Python Essentials 1, DICT (40 hrs)" },
+    { when: "2025-04", tag: "INFO", text: "Cyber Security Bootcamp, Romblon State University" },
+    { when: "2025-10", tag: "CTF ", text: "HackForGov 2025 MIMAROPA: 4th place as Team Captain (NetRunners)" },
+    { when: "2025-12", tag: "SHIP", text: "EntrySense RFID gate system delivered as capstone" },
+    { when: "2026-09", tag: "WIN ", text: "HackForGov 5 MIMAROPA: REGIONAL CHAMPION with NullBytez", win: true },
+    { when: "2026-11", tag: "CERT", text: "AI-NLP Workshop, DOST-NICER and National University (3 days)" },
+    { when: "2026-11", tag: "CERT", text: "Advanced Digital Cryptography and PKI, DICT (20 hrs)" },
+    { when: "2026-12", tag: "CTF ", text: "HackForGov National Finals: representing MIMAROPA" },
+  ],
+  writeupsIndex: "https://numerous-wholesaler-38b.notion.site/CTF-Writeups-1fcc87819ff28306a88001619446a6b4",
+  writeups: [
+    { file: "breachlab-ghost.md", title: "BreachLab Ghost Track (12 levels)", source: "BreachLab", category: "Linux / privilege escalation",
+      summary: "A 12-part series through a Linux wargame, ending in a capstone that chains the track's techniques: pulling data out of a binary blob with strings, decoding transport encodings, and abusing a SUID helper.",
+      techniques: ["SUID binaries", "cron jobs", "secrets in git history", "SSH key auth", "TLS-only services"], url: "https://numerous-wholesaler-38b.notion.site/3f2c87819ff2801fa5e8ff26b2712f04" },
+    { file: "babybof1.md", title: "babybof1", source: "MetaCTF", category: "Binary exploitation",
+      summary: "A ret2win buffer overflow: no stack canary and no PIE, and gets() reads with no bounds check. Found the unused win() function in Ghidra and overwrote the saved return address with it.",
+      techniques: ["Ghidra", "checksec", "stack layout", "little-endian payloads"], url: "https://numerous-wholesaler-38b.notion.site/3e5c87819ff2806c81d4dbf199be33e8" },
+    { file: "stegorsa.md", title: "StegoRSA", source: "picoCTF", category: "Cryptography / steganography",
+      summary: "A hex-encoded RSA private key was hidden in the image's metadata. Decoded it back to PEM and decrypted the 2048-bit ciphertext, in PowerShell and again with OpenSSL.",
+      techniques: ["EXIF metadata", "PEM keys", "RSA-2048", "OpenSSL"], url: "https://numerous-wholesaler-38b.notion.site/3c0c87819ff280dea435ead0903cb522" },
+    { file: "repeated-locks.md", title: "Repeated Locks", source: "MetaCTF", category: "Cryptography / forensics",
+      summary: "Recovered a ransomware-encrypted PowerPoint (~54 MB) by brute-forcing a 4-lowercase-letter XOR key, then pulled the flag from inside the decrypted file.",
+      techniques: ["XOR", "key-space brute force", "file signatures"], url: "https://numerous-wholesaler-38b.notion.site/3e4c87819ff2808186f6f8cd635cdee3" },
+    { file: "brutus.md", title: "Brutus", source: "Hack The Box (Sherlock)", category: "Digital forensics",
+      summary: "Investigated an SSH brute-force attack on a Confluence server from its auth.log and wtmp records: the attacker's IP, the moment of compromise, privilege escalation and persistence.",
+      techniques: ["auth.log", "wtmp", "incident timeline"], url: "https://numerous-wholesaler-38b.notion.site/3d8c87819ff2808b81caec54c350bba6" },
+    { file: "trail-of-breadcrumbs.md", title: "Trail of Breadcrumbs", source: "CTF", category: "OSINT / web",
+      summary: "A pentest of a GitHub Pages site. The live page was clean, but the public repository's commit history still held text the developer had deleted.",
+      techniques: ["page source", "GitHub Pages", "git history"], url: "https://numerous-wholesaler-38b.notion.site/3e5c87819ff280b3b353e13b8a773fd7" },
   ],
 };
 
@@ -79,6 +111,8 @@ function buildFiles() {
       head("## Explore"),
       [tk("t-punc", "- "), tk("t-link", "about.md", { open: "about" }), tk("t-com", "         who I am")],
       [tk("t-punc", "- "), tk("t-link", "projects/", { open: "project-1" }), tk("t-com", "        things I have built")],
+      [tk("t-punc", "- "), tk("t-link", "writeups/", { open: "writeups-index" }), tk("t-com", "        CTF write-ups")],
+      [tk("t-punc", "- "), tk("t-link", "achievements.log", { open: "achievements" }), tk("t-com", "  wins and certificates")],
       [tk("t-punc", "- "), tk("t-link", "skills.yaml", { open: "skills" }), tk("t-com", "     tools I use")],
       [tk("t-punc", "- "), tk("t-link", "experience.py", { open: "experience" }), tk("t-com", "   where I have worked")],
       [tk("t-punc", "- "), tk("t-link", "contact.sh", { open: "contact" }), tk("t-com", "      say hello")],
@@ -145,6 +179,75 @@ function buildFiles() {
   });
 
   files.push({
+    id: "entrysense-case", name: "entrysense.md", dir: "projects", lang: "md",
+    lines: [
+      head("# EntrySense: how it works"),
+      com("<!-- RFID campus gate system. Capstone, 2025. Built end to end by me. -->"),
+      blank(),
+      head("## Flow"),
+      [tk("t-str", "  [RFID card]")],
+      [tk("t-punc", "      │  tap")],
+      [tk("t-str", "  [Arduino + reader]"), tk("t-com", "     sends {\"rfid\": \"<uid>\"} over USB serial, 9600 baud")],
+      [tk("t-punc", "      │")],
+      [tk("t-str", "  [Java listener]"), tk("t-com", "        looks the card up in MySQL, decides grant / deny")],
+      [tk("t-punc", "      ├──▶ "), tk("t-str", "[Arduino gate]"), tk("t-com", "   \"Access Granted\" opens, auto-closes after 5 s")],
+      [tk("t-punc", "      ├──▶ "), tk("t-str", "[MySQL logs]"), tk("t-com", "     every scan: uid, role, status, time")],
+      [tk("t-punc", "      └──▶ "), tk("t-str", "[PHP dashboard]"), tk("t-com", "  live scans, charts, guests, reports")],
+      blank(),
+      head("## Engineering decisions"),
+      [tk("t-punc", "- "), tk("t-key", "Noise-proof serial reads: "), tk("", "bytes are buffered until a newline, and only complete JSON lines are processed, so boot messages and partial reads never reach the database.")],
+      [tk("t-punc", "- "), tk("t-key", "Self-healing: "), tk("", "if the serial cable drops or the database connection fails, the listener cleans up and restarts itself after 5 seconds instead of dying at the gate.")],
+      [tk("t-punc", "- "), tk("t-key", "Safe queries: "), tk("", "every lookup and log insert uses prepared statements, so a crafted card UID can't inject SQL.")],
+      [tk("t-punc", "- "), tk("t-key", "Manual override: "), tk("", "staff can open or close the gate from the dashboard. Those commands go to a control channel bound to 127.0.0.1:9090, so nothing outside the machine can reach it.")],
+      [tk("t-punc", "- "), tk("t-key", "Secrets out of git: "), tk("", "database credentials live in a properties file that is excluded from the repository.")],
+      blank(),
+      head("## Data model"),
+      [tk("t-punc", "  "), tk("t-key", "rfid_info"), tk("t-com", "   card uid → role (student / employee / guest)")],
+      [tk("t-punc", "  "), tk("t-key", "student, employee, guest"), tk("t-com", "   people, with photos; guests carry time-in / time-out")],
+      [tk("t-punc", "  "), tk("t-key", "logs"), tk("t-com", "   one row per scan, used by the dashboard charts and reports")],
+      blank(),
+      [tk("t-com", "Source: "), tk("t-link", "github.com/rowise-arch/entrysense", { href: "https://github.com/rowise-arch/entrysense" })],
+    ],
+  });
+
+  files.push({
+    id: "writeups-index", name: "README.md", dir: "writeups", lang: "md",
+    lines: [
+      head("# CTF write-ups"),
+      [tk("t-punc", "> "), tk("", `${DATA.writeups.length} picked here. The full collection has 28, across picoCTF, BreachLab, MetaCTF and Hack The Box.`)],
+      com("<!-- Flags and level passwords are redacted. -->"),
+      blank(),
+      ...DATA.writeups.map((w) => [tk("t-punc", "- "), tk("t-link", w.file, { open: "wu-" + w.file.replace(/\.md$/, "") }), tk("t-com", `  ${w.category} · ${w.source}`)]),
+      blank(),
+      [tk("t-com", "All write-ups: "), tk("t-link", "Notion index", { href: DATA.writeupsIndex })],
+    ],
+  });
+  DATA.writeups.forEach((w) => files.push({
+    id: "wu-" + w.file.replace(/\.md$/, ""), name: w.file, dir: "writeups", lang: "md",
+    lines: [
+      head(`# ${w.title}`),
+      [tk("t-punc", "> "), tk("t-key", w.source), tk("t-punc", " · "), tk("", w.category)],
+      blank(),
+      text(w.summary),
+      blank(),
+      head("## Techniques"),
+      ...w.techniques.map((t) => [tk("t-punc", "- "), tk("t-str", t)]),
+      blank(),
+      [tk("t-com", "Full write-up (flags redacted): "), tk("t-link", "read on Notion", { href: w.url })],
+    ],
+  }));
+
+  files.push({
+    id: "achievements", name: "achievements.log", dir: "", lang: "log",
+    lines: DATA.achievements.map((a) => [
+      tk("t-com", `[${a.when}] `),
+      tk(a.win ? "t-head" : a.tag.trim() === "CTF" ? "t-num" : "t-key", a.tag),
+      tk("t-punc", "  "),
+      tk(a.win ? "t-head" : "", a.text),
+    ]),
+  });
+
+  files.push({
     id: "contact", name: "contact.sh", dir: "", lang: "sh", form: true,
     lines: [
       [tk("t-com", "#!/usr/bin/env bash")],
@@ -178,7 +281,7 @@ const FILES = buildFiles();
 const byId = (id) => FILES.find((f) => f.id === id);
 
 /* ------------------------------- State --------------------------------- */
-const state = { open: [], active: null, foldersOpen: { projects: true } };
+const state = { open: [], active: null, foldersOpen: { projects: true, writeups: true } };
 const $ = (s) => document.querySelector(s);
 const app = document.querySelector(".app");
 const isMobile = () => matchMedia("(max-width: 760px)").matches;
@@ -266,7 +369,20 @@ function buildPreview(p) {
     a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer";
     links.append(a);
   });
-  if (links.children.length) wrap.append(links);
+  if (p.caseStudy) {
+    const cs = el("button", "home__btn", "How it works →");
+    cs.type = "button";
+    cs.addEventListener("click", () => openFile(p.caseStudy));
+    links.append(cs);
+  }
+  const share = el("button", "home__btn", "Copy link");
+  share.type = "button";
+  share.addEventListener("click", () => {
+    const id = FILES.find((f) => f.project === p)?.id;
+    writeClipboard(location.href.split("#")[0] + "#" + id, `Link to ${p.title} copied.`, true);
+  });
+  links.append(share);
+  wrap.append(links);
   return wrap;
 }
 
@@ -326,13 +442,17 @@ function renderTree() {
   const order = ["home", "readme", "about", "skills", "experience"];
   order.forEach((id) => tree.append(treeRow(byId(id), false)));
 
-  const folder = el("button", "tree-row");
-  folder.setAttribute("aria-expanded", String(state.foldersOpen.projects));
-  folder.append(el("span", "tree-ico", state.foldersOpen.projects ? "▾" : "▸"), fileIcon("folder"), el("span", null, "projects"));
-  folder.addEventListener("click", () => { state.foldersOpen.projects = !state.foldersOpen.projects; renderTree(); });
-  tree.append(folder);
-  if (state.foldersOpen.projects) FILES.filter((f) => f.dir === "projects").forEach((f) => tree.append(treeRow(f, true)));
+  ["projects", "writeups"].forEach((dir) => {
+    const open = state.foldersOpen[dir];
+    const folder = el("button", "tree-row");
+    folder.setAttribute("aria-expanded", String(open));
+    folder.append(el("span", "tree-ico", open ? "▾" : "▸"), fileIcon("folder"), el("span", null, dir));
+    folder.addEventListener("click", () => { state.foldersOpen[dir] = !state.foldersOpen[dir]; renderTree(); });
+    tree.append(folder);
+    if (open) FILES.filter((f) => f.dir === dir).forEach((f) => tree.append(treeRow(f, true)));
+  });
 
+  tree.append(treeRow(byId("achievements"), false));
   tree.append(treeRow(byId("contact"), false));
   tree.append(treeRow(byId("resume"), false));
 }
@@ -494,7 +614,13 @@ function buildForm() {
   status.setAttribute("role", "status");
   const btn = el("button", null, "→ send_message()");
   btn.type = "submit";
-  form.append(field("your_name", "name", "text"), field("your_email", "email", "email"), field("message", "message", "text", true), btn, status);
+  // mailto: does nothing when no mail app is set up, so always offer the address itself.
+  const copy = el("button", "form__alt", "copy_email()");
+  copy.type = "button";
+  copy.addEventListener("click", () => writeClipboard(DATA.email, `Copied ${DATA.email}`, true));
+  const actions = el("div", "form__actions");
+  actions.append(btn, copy);
+  form.append(field("your_name", "name", "text"), field("your_email", "email", "email"), field("message", "message", "text", true), actions, status);
   form.addEventListener("submit", (ev) => {
     ev.preventDefault();
     let ok = true;
@@ -508,7 +634,7 @@ function buildForm() {
     const subject = encodeURIComponent(`Portfolio message from ${d.get("name")}`);
     const body = encodeURIComponent(`${d.get("message")}\n\n— ${d.get("name")} (${d.get("email")})`);
     location.href = `mailto:${DATA.email}?subject=${subject}&body=${body}`;
-    status.textContent = "Opening your email app…";
+    status.textContent = `Opening your email app… If nothing opens, use copy_email() and write to ${DATA.email}.`;
   });
   return form;
 }
@@ -607,6 +733,9 @@ const SHELL = {
       "  projects        list my projects",
       "  skills          list my tools",
       "  contact         how to reach me",
+      "  ctf             my CTF write-ups",
+      "  hire            availability for OJT / internship",
+      "  cat resume      my résumé as plain text",
       "  theme <name>    switch colour theme (try: theme nord)",
       "  echo <text>     repeat text",
       "  date            current date and time",
@@ -628,9 +757,9 @@ const SHELL = {
     if (!target || target === ".") {
       entries = visible().filter((f) => !f.dir).map((f) => ({ name: f.name, isDir: false, file: f }));
       const at = entries.findIndex((e) => e.name === "contact.sh");
-      entries.splice(at < 0 ? entries.length : at, 0, { name: "projects", isDir: true });
-    } else if (target === "projects") {
-      entries = visible().filter((f) => f.dir === "projects").map((f) => ({ name: f.name, isDir: false, file: f }));
+      entries.splice(at < 0 ? entries.length : at, 0, { name: "projects", isDir: true }, { name: "writeups", isDir: true });
+    } else if (target === "projects" || target === "writeups") {
+      entries = visible().filter((f) => f.dir === target).map((f) => ({ name: f.name, isDir: false, file: f }));
     } else {
       return say(`ls: cannot access '${target}': No such file or directory`, "err");
     }
@@ -649,6 +778,7 @@ const SHELL = {
   },
   cat(arg) {
     if (!arg) return say("cat: missing file name", "err");
+    if (/^resume(\.pdf|\.txt)?$/i.test(arg)) return SHELL.resume();
     const f = findFile(arg);
     if (!f) return say(`cat: ${arg}: No such file`, "err");
     sayAll(plain(f));
@@ -659,6 +789,27 @@ const SHELL = {
     if (!f) return say(`open: ${arg}: No such file`, "err");
     say(`Opening ${pathOf(f)} in the editor...`, "ok");
     openFile(f.id);
+  },
+  resume() {
+    sayAll([DATA.name.toUpperCase(), `${DATA.city} · ${DATA.email}`, ""], "ok");
+    say("EXPERIENCE", "dim");
+    DATA.experience.forEach((e) => say(`  ${e.when.padEnd(16)} ${e.role}, ${e.org}`, "ok"));
+    say("PROJECTS", "dim");
+    DATA.projects.forEach((p) => say(`  ${String(p.year).padEnd(16)} ${p.title} (${p.stack.join(", ")})`, "ok"));
+    say("SKILLS", "dim");
+    Object.entries(DATA.skills).forEach(([k, v]) => say(`  ${k.padEnd(16)} ${v.join(", ")}`, "ok"));
+    say("Full PDF: open resume.pdf", "dim");
+  },
+  ctf() {
+    DATA.writeups.forEach((w) => say(`${w.file.padEnd(26)} ${w.category} · ${w.source}`, "ok"));
+    say(`All 28 write-ups: ${DATA.writeupsIndex}`, "dim");
+    say("Use: open writeups/stegorsa.md", "dim");
+  },
+  hire() {
+    DATA.availability.forEach((a) => say("✓ " + a, "ok"));
+    say(`email  ${DATA.email}`, "ok");
+    say("Opening the contact form...", "dim");
+    openFile("contact");
   },
   whoami() { sayAll([DATA.name, `${DATA.role} - ${DATA.city}`, DATA.intro], "ok"); },
   projects() {
@@ -793,9 +944,10 @@ function selectEditor() {
   sel.removeAllRanges();
   sel.addRange(range);
 }
-async function writeClipboard(text, okMsg) {
+async function writeClipboard(text, okMsg, showOnFail) {
   try { await navigator.clipboard.writeText(text); toast(okMsg); }
-  catch { toast("Couldn't access the clipboard in this browser."); }
+  // Blocked clipboard: show the text itself so it can still be copied by hand.
+  catch { toast(showOnFail ? text : "Couldn't access the clipboard in this browser."); }
 }
 function copySelection() {
   const s = getSelection().toString();
@@ -1071,6 +1223,12 @@ function answer(raw) {
   const byName = DATA.projects.find((p) => q.includes(p.title.toLowerCase()));
   if (byName)
     return { text: `${byName.title} (${byName.year}): ${byName.description} Built with ${byName.stack.join(", ")}.`, actions: projectActions([byName]) };
+
+  if (has(/(\bctf\b|capture the flag|write-?ups?|hack ?for ?gov|champion|award|achievement|competition)/))
+    return {
+      text: `My team NullBytez won the HackForGov 5 MIMAROPA regional (September 2026) and is in the National Finals this December. I write up what I solve: ${DATA.writeups.length} picks are here, out of 28 on Notion.`,
+      actions: [{ label: "writeups/ ↗", open: "writeups-index" }, { label: "achievements.log ↗", open: "achievements" }],
+    };
 
   // a specific skill or technology
   const hit = skillAliases().find((s) => s.names.some((n) => new RegExp("(^|[^a-z0-9])" + n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "($|[^a-z0-9])").test(q)));

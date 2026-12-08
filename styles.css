@@ -126,8 +126,11 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line); border-radius: 3px;
 .form input, .form textarea { font: 14px var(--mono); color: var(--ink); background: var(--side); border: 1px solid var(--line); border-radius: 5px; padding: 9px 11px; }
 .form input:focus, .form textarea:focus { outline: none; border-color: var(--accent); }
 .form [aria-invalid="true"] { border-color: var(--err); }
-.form button { justify-self: start; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 5px; padding: 9px 16px; font: 600 13px var(--mono); }
+.form button[type="submit"] { justify-self: start; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 5px; padding: 9px 16px; font: 600 13px var(--mono); }
 .form__status { margin: 0; font-size: 12px; color: var(--dim); }
+.form__actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.form__alt { background: none; color: var(--ink); border: 1px solid var(--dim); border-radius: 5px; padding: 8px 15px; font: 600 13px var(--mono); }
+.form__alt:hover { border-color: var(--ink); }
 
 /* status bar */
 .status { display: flex; align-items: center; background: var(--status); color: var(--status-ink); font: 12px var(--mono); }
