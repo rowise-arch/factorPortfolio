@@ -8,7 +8,7 @@ const DATA = {
   city: "Romblon, Philippines",
   email: "jeffreyrouisse@gmail.com",
   intro: "I find how systems break in Capture the Flag competitions, and I build them end to end, from Arduino hardware to the web dashboard.",
-  roles: ["HackForGov MIMAROPA CTF champion", "Cybersecurity-focused IT student", "Web & Arduino developer"],
+  roles: ["Cybersecurity-focused IT student", "CTF player & write-up author", "Web & Arduino developer"],
   now: [
     { k: "Competing", v: "HackForGov National Finals, December 2026" },
     { k: "Building", v: "Freelance websites for businesses and Arduino projects for engineering students" },
@@ -49,7 +49,7 @@ const DATA = {
     { when: "2025-04", tag: "INFO", text: "Cyber Security Bootcamp, Romblon State University" },
     { when: "2025-10", tag: "CTF ", text: "HackForGov 2025 MIMAROPA: 4th place as Team Captain (NetRunners)" },
     { when: "2025-12", tag: "SHIP", text: "EntrySense RFID gate system delivered as capstone" },
-    { when: "2026-09", tag: "WIN ", text: "HackForGov 5 MIMAROPA: REGIONAL CHAMPION with NullBytez", win: true },
+    { when: "2026-09", tag: "WIN ", text: "HackForGov 5 MIMAROPA: regional champion with NullBytez", win: true },
     { when: "2026-11", tag: "CERT", text: "AI-NLP Workshop, DOST-NICER and National University (3 days)" },
     { when: "2026-11", tag: "CERT", text: "Advanced Digital Cryptography and PKI, DICT (20 hrs)" },
     { when: "2026-12", tag: "CTF ", text: "HackForGov National Finals: representing MIMAROPA" },
